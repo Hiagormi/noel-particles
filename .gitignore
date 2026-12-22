@@ -1,0 +1,9 @@
+__pycache__/
+.DS_Store
+Thumbs.db
+vendor/*.tgz
+vendor/*.task
+*.m4a
+*.mp4
+*.zip
+vendor/media.js

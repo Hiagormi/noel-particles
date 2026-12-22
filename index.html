@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#02010d">
+  <title>NOËL · 冰晶圣诞树</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="stage" aria-label="冰晶圣诞树。拖动旋转，滚轮或双指缩放，点按散开与聚合。">
+    <canvas id="dust"></canvas>
+    <canvas id="light"></canvas>
+    <div id="photos"></div>
+  </main>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path id="rib" d="M12 1v22 M9 3l3 3 3-3M9 21l3-3 3 3"/>
+        <use href="#rib" transform="rotate(60 12 12)"/><use href="#rib" transform="rotate(120 12 12)"/>
+      </svg>
+      <b>NOËL</b><span>Winter Nocturne</span>
+    </div>
+    <nav aria-label="圣诞树操作">
+      <button id="add" title="添加照片" aria-label="添加照片">
+        <svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg><span>添加照片</span>
+      </button>
+      <input id="picker" type="file" accept="image/*" multiple hidden>
+      <button id="hand" aria-label="手势" title="摄像头手势" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M7.5 12V5a1.5 1.5 0 1 1 3 0v5-7a1.5 1.5 0 1 1 3 0v7-6a1.5 1.5 0 1 1 3 0v7-4a1.5 1.5 0 1 1 3 0v7c0 5-3 8-7.5 8-3.5 0-5.1-1.3-6.8-4.5l-2.7-5.1C1.6 10.5 4 9 5.4 10.7l2.1 2.5Z"/></svg><span>手势</span>
+      </button>
+      <button id="options" aria-expanded="false" aria-controls="panel" aria-label="功能" title="功能与操作说明">
+        <svg viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg><span>功能</span>
+      </button>
+      <button id="full" title="全屏" aria-label="全屏">
+        <svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg><span>全屏</span>
+      </button>
+      <button id="again" title="重播" aria-label="重播">
+        <svg viewBox="0 0 24 24"><path d="M12 2 8 6l4 4M8 6h5a7.5 7.5 0 1 1-7.2 5"/></svg><span>重播</span>
+      </button>
+    </nav>
+  </header>
+  <aside id="panel" hidden>
+    <label>飘雪<input id="snow" type="checkbox" checked></label>
+    <label>环绕光带<input id="ribbon" type="checkbox" checked></label>
+    <label>自动旋转<input id="auto" type="checkbox" checked></label>
+    <button id="reset">视角复位</button>
+    <p>点底栏选景，按左右键切换<br>轻点聚散，长按在指尖放烟花<br>画个圈，绽放心形烟花<br>拖动旋转，滚轮或双指缩放</p>
+    <p>比 V 换景，伸食指画星光<br>张掌散开，握拳聚合<br>捏合放烟花，有照片时查看照片</p>
+  </aside>
+  <footer>
+    <button id="sound" title="带音乐重播" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="wave" d="m16 10 5 5m-5 0 5-5"/></svg><span>开启音乐</span>
+    </button>
+    <div class="reel" aria-label="光影秀选景">
+      <button id="play" title="停留在当前场景" aria-label="暂停换景" aria-pressed="true">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></svg><span>停留</span>
+      </button>
+      <button class="scene" aria-label="冰晶树" title="冰晶树" aria-pressed="true">
+        <svg viewBox="0 0 24 24"><path d="m12 2-6 8h3l-5 5h4l-5 5h18l-5-5h4l-5-5h3ZM12 20v2"/></svg><span>冰晶树</span>
+      </button>
+      <button class="scene" aria-label="星河" title="星河" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="11.6" ry="3.8" transform="rotate(-35 12 12)"/><circle cx="12" cy="12" r="6.6"/></svg><span>星河</span>
+      </button>
+      <button class="scene" aria-label="鲸跃" title="鲸跃" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M2 11q3-4 9-1t8 0q-1-5-5-5 4-1 6 1 1-3 3-3-1 4-3 6 0 10-10 10-8-1-8-8Z"/><path d="M10 15q3 2 1 6M6 12h.2M8 6q-1-3-3-3m4 3q0-3 2-4"/></svg><span>鲸跃</span>
+      </button>
+      <button class="scene" aria-label="蝶梦" title="蝶梦" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M12 12C0-5-1 8 6 13c-8 6 5 13 6 0 1 13 14 6 6 0 7-5 6-18-6-1Z M10 5l2 5 2-5"/></svg><span>蝶梦</span>
+      </button>
+      <button class="scene" aria-label="金鹿" title="金鹿" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M9 13C10 8 3 10 3 3m18 0c0 7-7 5-6 10M7 2v6L2 7m15-5v6l5-1M7 13l-5-2q2 5 6 5 1 6 4 6t4-6q4 0 6-5l-5 2q-5-3-10 0Z"/></svg><span>金鹿</span>
+      </button>
+      <button id="fire" title="放烟花，也可长按画面" aria-label="放烟花">
+        <svg viewBox="0 0 24 24"><path d="M12 3v5m0 8v5M3 12h5m8 0h5m-3-6-3 3m-6 6-3 3m12 0-3-3M6 6l3 3M1 7h.5M17 2h.5m4 15h.5M7 22h.5"/></svg><span>烟花</span>
+      </button>
+    </div>
+    <button id="explode">
+      <svg viewBox="0 0 24 24"><path d="M10 4q0 8-8 8 8 0 8 8 0-8 8-8-8 0-8-8ZM19 2v6m-3-3h6m-3 11v5m-2.5-2.5h5"/></svg>
+      <span>散开</span>
+    </button>
+  </footer>
+  <video id="camera" muted playsinline hidden aria-label="摄像头镜像预览"></video>
+  <div id="status" role="status" hidden></div>
+  <div id="toast" role="status" hidden></div>
+  <dialog id="viewer" aria-label="查看照片">
+    <div id="picture"></div>
+    <div><button id="remove">移除照片</button><button id="close">关闭</button></div>
+  </dialog>
+  <audio id="music" src="music/noel.mp3" preload="auto"></audio>
+  <script src="vendor/hands.js"></script>
+  <script src="whale.js"></script>
+  <script src="stag.js"></script>
+  <script src="shapes.js"></script>
+  <script src="particles.js"></script>
+  <script src="lettering.js"></script>
+  <script src="crystal.js"></script>
+  <script src="show.js"></script>
+  <script src="gestures.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
